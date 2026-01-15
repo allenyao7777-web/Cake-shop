@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>結帳｜SweetDay 蛋糕店</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo"><a href="index.html">SweetDay</a></div>
+  <nav>
+    <a href="cakes.html">蛋糕</a>
+    <a href="news.html">最新消息</a>
+    <a href="member.html">會員中心</a>
+    <a href="contact.html">聯絡我們</a>
+    <a href="cart.html" class="cart-link">購物車</a>
+  </nav>
+</header>
+
+<section class="page-header">
+  <h1>結帳</h1>
+</section>
+
+<section class="section checkout">
+  <div class="checkout-left">
+    <h2>收件人資料</h2>
+    <form id="checkoutForm">
+      <label>姓名<input type="text" name="name" required></label>
+      <label>電話<input type="tel" name="phone" required></label>
+      <label>電子郵件<input type="email" name="email" required></label>
+      <label>收件地址<textarea name="address" required></textarea></label>
+      <label>備註<textarea name="note"></textarea></label>
+      <button type="submit" class="btn">送出訂單</button>
+    </form>
+  </div>
+  <div class="checkout-right">
+    <h2>訂單摘要</h2>
+    <div id="checkoutSummary"></div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 SweetDay Cake Shop. All rights reserved.</p>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+  renderCheckoutSummary(); // 顯示購物車摘要
+
+  document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    await submitOrder(new FormData(e.target)); // 呼叫 API 建立訂單
+  });
+</script>
+</body>
+</html>

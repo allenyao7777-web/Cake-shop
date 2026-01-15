@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>會員中心｜SweetDay 蛋糕店</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo"><a href="index.html">SweetDay</a></div>
+  <nav>
+    <a href="cakes.html">蛋糕</a>
+    <a href="news.html">最新消息</a>
+    <a href="member.html" class="active">會員中心</a>
+    <a href="contact.html">聯絡我們</a>
+    <a href="cart.html" class="cart-link">購物車</a>
+  </nav>
+</header>
+
+<section class="page-header">
+  <h1>會員中心</h1>
+</section>
+
+<section class="section member">
+  <div id="memberInfo">
+    <!-- 若未登入，顯示登入提示；若已登入，顯示會員資料 -->
+  </div>
+  <div class="member-links">
+    <a href="orders.html" class="btn">查看訂單紀錄</a>
+    <a href="login.html" class="btn btn-secondary">登入</a>
+    <a href="register.html" class="btn btn-secondary">註冊</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 SweetDay Cake Shop. All rights reserved.</p>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script>
+  loadMemberInfo(); // 從 API 或 localStorage 載入會員資訊
+</script>
+
+<script src="assets/js/api.js"></script>
+<script>
+  async function loadMemberInfo() {
+    const member = await apiGetMember();
+    const box = document.getElementById("memberInfo");
+
+    if (!member) {
+      box.innerHTML = "<p>你尚未登入。</p>";
+      return;
+    }
+
+    box.innerHTML = `
+      <h2>歡迎，${member.name}</h2>
+      <p>Email：${member.email}</p>
+    `;
+  }
+
+  loadMemberInfo();
+</script>
+
+</body>
+</html>

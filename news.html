@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>最新消息｜SweetDay 蛋糕店</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo"><a href="index.html">SweetDay</a></div>
+  <nav>
+    <a href="cakes.html">蛋糕</a>
+    <a href="news.html" class="active">最新消息</a>
+    <a href="member.html">會員中心</a>
+    <a href="contact.html">聯絡我們</a>
+    <a href="cart.html" class="cart-link">購物車</a>
+  </nav>
+</header>
+
+<section class="page-header">
+  <h1>最新消息</h1>
+</section>
+
+<section class="section">
+  <div class="news-list" id="newsList"></div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 SweetDay Cake Shop. All rights reserved.</p>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script>
+  loadNewsList(); // 從 API 載入消息列表
+</script>
+<script src="assets/js/api.js"></script>
+<script>
+  async function loadNewsList() {
+    const data = await apiGetNews();
+    const list = document.getElementById("newsList");
+
+    list.innerHTML = data.map(n => `
+      <div class="news-card">
+        <h3>${n.title}</h3>
+        <p>${n.summary}</p>
+        <a class="btn" href="news-detail.html?id=${n.id}">閱讀更多</a>
+      </div>
+    `).join("");
+  }
+
+  loadNewsList();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>所有蛋糕｜SweetDay 蛋糕店</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo"><a href="index.html">SweetDay</a></div>
+  <nav>
+    <a href="cakes.html" class="active">蛋糕</a>
+    <a href="news.html">最新消息</a>
+    <a href="member.html">會員中心</a>
+    <a href="contact.html">聯絡我們</a>
+    <a href="cart.html" class="cart-link">購物車</a>
+  </nav>
+</header>
+
+<section class="page-header">
+  <h1>所有蛋糕</h1>
+  <p>為你精選各式風味蛋糕。</p>
+</section>
+
+<section class="section">
+  <div class="filter-bar">
+    <select id="categorySelect">
+      <option value="">全部分類</option>
+    </select>
+  </div>
+  <div class="product-list" id="cakeList"></div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 SweetDay Cake Shop. All rights reserved.</p>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+  loadCategoriesForSelect('categorySelect');
+  loadAllCakes(); // 從 API 載入所有蛋糕
+</script>
+<script src="assets/js/api.js"></script>
+<script>
+  async function loadAllCakes() {
+    const data = await apiGetProducts();
+    const list = document.getElementById("cakeList");
+
+    list.innerHTML = data.map(p => `
+      <div class="product-card">
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>$${p.price}</p>
+        <a class="btn" href="cake-detail.html?id=${p.id}">查看</a>
+      </div>
+    `).join("");
+  }
+
+  loadAllCakes();
+</script>
+</body>
+</html>

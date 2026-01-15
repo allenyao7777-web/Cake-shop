@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>SweetDay 蛋糕店｜首頁</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo"><a href="index.html">SweetDay</a></div>
+  <nav>
+    <a href="cakes.html">蛋糕</a>
+    <a href="news.html">最新消息</a>
+    <a href="member.html">會員中心</a>
+    <a href="contact.html">聯絡我們</a>
+    <a href="cart.html" class="cart-link">購物車</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>每一天，都值得被甜蜜對待</h1>
+    <p>精緻手工蛋糕，為你打造每個值得紀念的時刻。</p>
+    <a class="btn" href="cakes.html">立即選購</a>
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="section-title">人氣精選蛋糕</h2>
+  <div class="product-list" id="homeProducts"></div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 SweetDay Cake Shop. All rights reserved.</p>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+  loadHomeProducts(); // 從 API 載入首頁精選商品
+</script>
+
+<script src="assets/js/api.js"></script>
+<script>
+  async function loadHomeProducts() {
+    const data = await apiGetProducts();
+    const list = document.getElementById("homeProducts");
+
+    const featured = data.slice(0, 4); // 精選前 4 個
+
+    list.innerHTML = featured.map(p => `
+      <div class="product-card">
+        <img src="${p.image}">
+        <h3>${p.name}</h3>
+        <p>$${p.price}</p>
+        <a class="btn" href="cake-detail.html?id=${p.id}">查看</a>
+      </div>
+    `).join("");
+  }
+
+  loadHomeProducts();
+</script>
+
+</body>
+</html>

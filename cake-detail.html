@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>蛋糕詳情｜SweetDay 蛋糕店</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo"><a href="index.html">SweetDay</a></div>
+  <nav>
+    <a href="cakes.html">蛋糕</a>
+    <a href="news.html">最新消息</a>
+    <a href="member.html">會員中心</a>
+    <a href="contact.html">聯絡我們</a>
+    <a href="cart.html" class="cart-link">購物車</a>
+  </nav>
+</header>
+
+<section class="section" id="cakeDetailSection">
+  <!-- 由 JS 動態填入 -->
+</section>
+
+<footer class="footer">
+  <p>© 2026 SweetDay Cake Shop. All rights reserved.</p>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+  const id = new URLSearchParams(location.search).get("id");
+  loadCakeDetail(id); // 從 API 載入單一蛋糕詳情
+</script>
+<!-- <script src="assets/js/api.js"></script>
+ <script src="assets/js/cart.js"></script>
+  -->
+<script>
+ 
+  // const id = new URLSearchParams(location.search).get("id");
+  // loadCakeDetail(id);
+  async function loadCakeDetail() {
+    const p = await apiGetProduct(id);
+    const box = document.getElementById("cakeDetailSection");
+
+    box.innerHTML = `
+      <div class="cake-detail">
+        <img src="${p.image}" class="cake-img">
+        <div class="cake-info">
+          <h1>${p.name}</h1>
+          <p class="price">$${p.price}</p>
+          <p>${p.description}</p>
+          <button class="btn" onclick="addToCart(${p.id})">加入購物車</button>
+        </div>
+      </div>
+    `;
+  }
+
+  loadCakeDetail();
+
+</script>
+
+</body>
+</html>

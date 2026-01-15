@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>購物車｜SweetDay 蛋糕店</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo"><a href="index.html">SweetDay</a></div>
+  <nav>
+    <a href="cakes.html">蛋糕</a>
+    <a href="news.html">最新消息</a>
+    <a href="member.html">會員中心</a>
+    <a href="contact.html">聯絡我們</a>
+    <a href="cart.html" class="cart-link active">購物車</a>
+  </nav>
+</header>
+
+<section class="page-header">
+  <h1>購物車</h1>
+</section>
+
+<section class="section">
+  <table class="cart-table" id="cartTable">
+    <!-- JS 動態產生 -->
+  </table>
+  <div class="cart-summary">
+    <p>總金額：<span id="cartTotal">0</span></p>
+    <a class="btn" href="checkout.html">前往結帳</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 SweetDay Cake Shop. All rights reserved.</p>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/cart.js"></script>
+<script>
+  renderCart(); // 從 localStorage 載入購物車並顯示
+  async function renderCart() {
+  let cart = JSON.parse(localStorage.getItem("cart") || "[]");
+  const table = document.getElementById("cartTable");
+
+  if (cart.length === 0) {
+    table.innerHTML = "<tr><td>購物車是空的</td></tr>";
+    document.getElementById("cartTotal").textContent = 0;
+    return;
+  }
+
+  let html = `
+    <tr>
+      <th>商品</th>
+      <th>數量</th>
+      <th>價格</th>
+      <th>小計</th>
+      <th></th>
+    </tr>
+  `;
+
+  let total = 0;
+
+  for (let item of cart) {
+    const p = await apiGetProduct(item.id);
+    const subtotal = p.price * item.qty;
+    total += subtotal;
+
+    html += `
+      <tr>
+        <td>${p.name}</td>
+        <td>
+          <button onclick="changeQty(${item.id}, -1)">-</button>
+          ${item.qty}
+          <button onclick="changeQty(${item.id}, 1)">+</button>
+        </td>
+        <td>$${p.price}</td>
+        <td>$${subtotal}</td>
+        <td><button onclick="removeItem(${item.id})">刪除</button></td>
+      </tr>
+    `;
+  }
+
+  table.innerHTML = html;
+  document.getElementById("cartTotal").textContent = total;
+}
+</script>
+</body>
+</html>

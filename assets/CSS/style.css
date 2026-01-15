@@ -1,0 +1,349 @@
+/* ===============================
+   全站設定
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+  background: #faf7f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ===============================
+   導覽列 Navbar
+================================ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 40px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.logo a {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ff6f9f;
+}
+
+.navbar nav a {
+  margin-left: 24px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+  color: #ff6f9f;
+}
+
+/* ===============================
+   Hero Banner
+================================ */
+.hero {
+  height: 70vh;
+  background: url('../img/hero.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  background: #ff7f9f;
+  color: white;
+  border-radius: 30px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #ff5f8f;
+}
+
+.btn-secondary {
+  background: #ddd;
+  color: #333;
+}
+
+.btn-secondary:hover {
+  background: #ccc;
+}
+
+/* ===============================
+   Page Header
+================================ */
+.page-header {
+  text-align: center;
+  padding: 60px 20px 30px;
+}
+
+.page-header h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+/* ===============================
+   Section
+================================ */
+.section {
+  padding: 40px 20px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 28px;
+  margin-bottom: 30px;
+}
+
+/* ===============================
+   商品卡片 Product Card
+================================ */
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+  text-align: center;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-card img {
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.product-card h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.product-card p {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+/* ===============================
+   蛋糕詳情 Cake Detail
+================================ */
+.cake-detail {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.cake-img {
+  width: 50%;
+  border-radius: 20px;
+}
+
+.cake-info {
+  width: 50%;
+}
+
+.cake-info h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.cake-info .price {
+  font-size: 24px;
+  color: #ff6f9f;
+  margin-bottom: 20px;
+}
+
+/* ===============================
+   最新消息 News
+================================ */
+.news-card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+  margin-bottom: 20px;
+}
+
+.news-card h3 {
+  margin-bottom: 10px;
+}
+
+.news-card p {
+  margin-bottom: 12px;
+}
+
+/* ===============================
+   表單 Form
+================================ */
+form label {
+  display: block;
+  margin-bottom: 16px;
+}
+
+form input,
+form textarea,
+form select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 6px;
+  font-size: 16px;
+}
+
+textarea {
+  height: 120px;
+}
+
+/* ===============================
+   購物車 Cart
+================================ */
+.cart-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.cart-table th,
+.cart-table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+.cart-summary {
+  text-align: right;
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+/* ===============================
+   訂單紀錄 Orders
+================================ */
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 14px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+/* ===============================
+   會員登入/註冊 Auth
+================================ */
+.auth-form {
+  max-width: 400px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* ===============================
+   聯絡我們 Contact
+================================ */
+.contact {
+  display: flex;
+  gap: 40px;
+}
+
+.contact-info {
+  width: 40%;
+}
+
+.contact-form-wrapper {
+  width: 60%;
+}
+
+/* ===============================
+   Footer
+================================ */
+.footer {
+  text-align: center;
+  padding: 30px;
+  margin-top: 40px;
+  background: #fff;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+}
+
+/* ===============================
+   RWD 手機版
+================================ */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .navbar nav a {
+    margin: 10px;
+  }
+
+  .cake-detail {
+    flex-direction: column;
+  }
+
+  .cake-img,
+  .cake-info {
+    width: 100%;
+  }
+
+  .contact {
+    flex-direction: column;
+  }
+
+  .contact-info,
+  .contact-form-wrapper {
+    width: 100%;
+  }
+}

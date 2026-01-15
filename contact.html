@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>聯絡我們｜SweetDay 蛋糕店</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="navbar">
+  <div class="logo"><a href="index.html">SweetDay</a></div>
+  <nav>
+    <a href="cakes.html">蛋糕</a>
+    <a href="news.html">最新消息</a>
+    <a href="member.html">會員中心</a>
+    <a href="contact.html" class="active">聯絡我們</a>
+    <a href="cart.html" class="cart-link">購物車</a>
+  </nav>
+</header>
+
+<section class="page-header">
+  <h1>聯絡我們</h1>
+</section>
+
+<section class="section contact">
+  <div class="contact-info">
+    <h2>門市資訊</h2>
+    <p>地址：香港某某區甜蜜街 88 號</p>
+    <p>電話：+852 1234 5678</p>
+    <p>Email：service@sweetday.com</p>
+    <p>營業時間：每日 11:00 - 20:00</p>
+  </div>
+  <div class="contact-form-wrapper">
+    <h2>線上留言</h2>
+    <form id="contactForm">
+      <label>姓名<input type="text" name="name" required></label>
+      <label>電子郵件<input type="email" name="email" required></label>
+      <label>主題<input type="text" name="subject" required></label>
+      <label>內容<textarea name="message" required></textarea></label>
+      <button type="submit" class="btn">送出</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 SweetDay Cake Shop. All rights reserved.</p>
+</footer>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('已收到你的訊息，我們會盡快回覆。');
+  });
+</script>
+</body>
+</html>
